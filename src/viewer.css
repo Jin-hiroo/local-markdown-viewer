@@ -1,0 +1,463 @@
+/*
+ * Every rule is scoped to html.mdv-active (a rendered Markdown file) or
+ * html.mdv-page (the extension's own viewer page). This stylesheet is injected
+ * into all file:// pages, so it must not affect anything else.
+ */
+
+html.mdv-active,
+html.mdv-page {
+  --mdv-bg: #ffffff;
+  --mdv-fg: #1f2328;
+  --mdv-muted: #59636e;
+  --mdv-border: #d1d9e0;
+  --mdv-subtle: #f6f8fa;
+  --mdv-code-bg: #eff1f3;
+  --mdv-link: #0969da;
+  --mdv-accent: #1f6feb;
+  --mdv-mark: #fff8c5;
+  --mdv-toolbar-bg: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.mdv-active:not([data-mdv-theme="light"]),
+  html.mdv-page:not([data-mdv-theme="light"]) {
+    --mdv-bg: #0d1117;
+    --mdv-fg: #e6edf3;
+    --mdv-muted: #9198a1;
+    --mdv-border: #3d444d;
+    --mdv-subtle: #151b23;
+    --mdv-code-bg: #262c36;
+    --mdv-link: #4493f8;
+    --mdv-accent: #388bfd;
+    --mdv-mark: #4d3d00;
+    --mdv-toolbar-bg: #0d1117;
+    color-scheme: dark;
+  }
+}
+
+html.mdv-active[data-mdv-theme="dark"],
+html.mdv-page[data-mdv-theme="dark"] {
+  --mdv-bg: #0d1117;
+  --mdv-fg: #e6edf3;
+  --mdv-muted: #9198a1;
+  --mdv-border: #3d444d;
+  --mdv-subtle: #151b23;
+  --mdv-code-bg: #262c36;
+  --mdv-link: #4493f8;
+  --mdv-accent: #388bfd;
+  --mdv-mark: #4d3d00;
+  --mdv-toolbar-bg: #0d1117;
+  color-scheme: dark;
+}
+
+html.mdv-active,
+html.mdv-page {
+  background: var(--mdv-bg);
+  scroll-padding-top: 56px;
+}
+
+html.mdv-active body,
+html.mdv-page body {
+  margin: 0;
+  background: var(--mdv-bg);
+  color: var(--mdv-fg);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial,
+    "Hiragino Sans", "Yu Gothic", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Toolbar ---------- */
+
+.mdv-active .mdv-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--mdv-toolbar-bg);
+  border-bottom: 1px solid var(--mdv-border);
+  font-size: 13px;
+}
+
+:is(.mdv-active, .mdv-page) .mdv-btn {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid var(--mdv-border);
+  border-radius: 6px;
+  background: var(--mdv-subtle);
+  color: var(--mdv-fg);
+  cursor: pointer;
+}
+:is(.mdv-active, .mdv-page) .mdv-btn:hover:not(:disabled) {
+  border-color: var(--mdv-muted);
+}
+:is(.mdv-active, .mdv-page) .mdv-btn:focus-visible {
+  outline: 2px solid var(--mdv-accent);
+  outline-offset: 1px;
+}
+:is(.mdv-active, .mdv-page) .mdv-btn[aria-pressed="true"] {
+  background: var(--mdv-accent);
+  border-color: var(--mdv-accent);
+  color: #fff;
+}
+:is(.mdv-active, .mdv-page) .mdv-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.mdv-active .mdv-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mdv-muted);
+  cursor: pointer;
+}
+
+.mdv-active .mdv-filename {
+  margin-left: auto;
+  color: var(--mdv-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 40ch;
+}
+
+.mdv-active .mdv-status {
+  color: var(--mdv-muted);
+}
+.mdv-active .mdv-status:empty {
+  display: none;
+}
+
+/* ---------- Layout ---------- */
+
+.mdv-active .mdv-layout {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 0 16px;
+}
+
+.mdv-active .mdv-toc {
+  position: sticky;
+  top: 49px;
+  align-self: flex-start;
+  flex: 0 0 240px;
+  max-height: calc(100vh - 49px);
+  overflow-y: auto;
+  padding: 24px 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.mdv-active .mdv-toc[hidden] {
+  display: none;
+}
+.mdv-active .mdv-toc-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--mdv-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 11px;
+}
+.mdv-active .mdv-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mdv-active .mdv-toc li {
+  margin: 0;
+}
+.mdv-active .mdv-toc a {
+  display: block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: var(--mdv-fg);
+  text-decoration: none;
+}
+.mdv-active .mdv-toc a:hover {
+  background: var(--mdv-subtle);
+}
+.mdv-active .mdv-toc-l2 a { padding-left: 20px; }
+.mdv-active .mdv-toc-l3 a { padding-left: 32px; color: var(--mdv-muted); }
+.mdv-active .mdv-toc-l4 a,
+.mdv-active .mdv-toc-l5 a,
+.mdv-active .mdv-toc-l6 a { padding-left: 44px; color: var(--mdv-muted); }
+
+.mdv-active .mdv-main {
+  flex: 0 1 900px;
+  min-width: 0;
+  padding: 32px 0 96px;
+}
+
+.mdv-active .mdv-raw {
+  margin: 0;
+  padding: 16px;
+  background: var(--mdv-subtle);
+  border: 1px solid var(--mdv-border);
+  border-radius: 6px;
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mdv-active .mdv-raw[hidden],
+.mdv-active .mdv-body[hidden] {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .mdv-active .mdv-toc {
+    display: none;
+  }
+}
+
+/* ---------- Markdown content ---------- */
+
+.mdv-active .mdv-body {
+  overflow-wrap: break-word;
+}
+.mdv-active .mdv-body > :first-child {
+  margin-top: 0 !important;
+}
+.mdv-active .mdv-body :is(p, blockquote, ul, ol, dl, table, pre, details, figure) {
+  margin: 0 0 16px;
+}
+.mdv-active .mdv-body a {
+  color: var(--mdv-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.mdv-active .mdv-body :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  margin: 24px 0 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.mdv-active .mdv-body h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--mdv-border); }
+.mdv-active .mdv-body h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--mdv-border); }
+.mdv-active .mdv-body h3 { font-size: 1.25em; }
+.mdv-active .mdv-body h4 { font-size: 1em; }
+.mdv-active .mdv-body h5 { font-size: 0.875em; }
+.mdv-active .mdv-body h6 { font-size: 0.85em; color: var(--mdv-muted); }
+
+.mdv-active .mdv-body .mdv-anchor {
+  position: absolute;
+  left: -1.1em;
+  padding-right: 0.3em;
+  color: var(--mdv-muted);
+  text-decoration: none;
+  font-weight: 400;
+  opacity: 0;
+}
+.mdv-active .mdv-body :is(h1, h2, h3, h4, h5, h6):hover .mdv-anchor,
+.mdv-active .mdv-body .mdv-anchor:focus {
+  opacity: 1;
+}
+
+.mdv-active .mdv-body :is(ul, ol) {
+  padding-left: 2em;
+}
+.mdv-active .mdv-body li + li {
+  margin-top: 0.25em;
+}
+.mdv-active .mdv-body li > :is(ul, ol) {
+  margin: 0.25em 0 0;
+}
+.mdv-active .mdv-body li:has(> input[type="checkbox"]),
+.mdv-active .mdv-body li:has(> p > input[type="checkbox"]) {
+  list-style: none;
+}
+.mdv-active .mdv-body li > input[type="checkbox"],
+.mdv-active .mdv-body li > p > input[type="checkbox"] {
+  margin: 0 0.4em 0.2em -1.5em;
+  vertical-align: middle;
+}
+
+.mdv-active .mdv-body blockquote {
+  padding: 0 1em;
+  color: var(--mdv-muted);
+  border-left: 0.25em solid var(--mdv-border);
+}
+
+.mdv-active .mdv-body hr {
+  height: 0.25em;
+  margin: 24px 0;
+  border: 0;
+  background: var(--mdv-border);
+}
+
+.mdv-active .mdv-body :is(code, kbd, samp) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 85%;
+}
+.mdv-active .mdv-body :not(pre) > code {
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  background: var(--mdv-code-bg);
+}
+.mdv-active .mdv-body pre {
+  padding: 16px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--mdv-subtle);
+  line-height: 1.45;
+}
+.mdv-active .mdv-body pre code {
+  font-size: 85%;
+  background: none;
+  padding: 0;
+}
+.mdv-active .mdv-body kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--mdv-border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--mdv-subtle);
+}
+.mdv-active .mdv-body mark {
+  background: var(--mdv-mark);
+  color: inherit;
+}
+
+.mdv-active .mdv-body table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.mdv-active .mdv-body :is(th, td) {
+  padding: 6px 13px;
+  border: 1px solid var(--mdv-border);
+}
+.mdv-active .mdv-body th {
+  font-weight: 600;
+}
+.mdv-active .mdv-body tr:nth-child(2n) {
+  background: var(--mdv-subtle);
+}
+
+.mdv-active .mdv-body img {
+  max-width: 100%;
+  box-sizing: content-box;
+  background: transparent;
+}
+
+.mdv-active .mdv-body details > summary {
+  cursor: pointer;
+}
+
+.mdv-active .mdv-front-matter {
+  padding: 8px 12px;
+  border: 1px solid var(--mdv-border);
+  border-radius: 6px;
+  color: var(--mdv-muted);
+  font-size: 13px;
+}
+.mdv-active .mdv-front-matter pre {
+  margin: 8px 0 0;
+  padding: 0;
+  background: none;
+  white-space: pre-wrap;
+}
+
+/* ---------- Extension viewer page (before a file is opened) ---------- */
+
+.mdv-page:not(.mdv-active) body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+.mdv-page .mdv-landing {
+  max-width: 520px;
+  margin: 16px;
+  padding: 40px 32px;
+  border: 2px dashed var(--mdv-border);
+  border-radius: 12px;
+  text-align: center;
+}
+.mdv-page.mdv-dragging .mdv-landing {
+  border-color: var(--mdv-accent);
+  background: var(--mdv-subtle);
+}
+.mdv-page .mdv-landing h1 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+.mdv-page .mdv-landing p {
+  margin: 8px 0;
+}
+.mdv-page .mdv-open {
+  font-size: 15px;
+  padding: 8px 18px;
+}
+.mdv-page .mdv-hint {
+  margin-top: 24px !important;
+  color: var(--mdv-muted);
+  font-size: 13px;
+}
+.mdv-page .mdv-hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--mdv-code-bg);
+}
+.mdv-page.mdv-active.mdv-dragging .mdv-main {
+  outline: 2px dashed var(--mdv-accent);
+  outline-offset: 8px;
+}
+
+@media (max-width: 600px) {
+  .mdv-active .mdv-filename {
+    margin-left: 0;
+    max-width: 100%;
+  }
+  .mdv-active .mdv-main {
+    padding-top: 20px;
+  }
+}
+
+/* ---------- Local file access status (viewer + options pages) ---------- */
+
+.mdv-page .mdv-access {
+  margin: 16px 0 24px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--mdv-border);
+  text-align: left;
+  font-size: 14px;
+}
+.mdv-page .mdv-access p {
+  margin: 0;
+}
+.mdv-page .mdv-access ol {
+  margin: 8px 0 12px;
+  padding-left: 1.4em;
+}
+.mdv-page .mdv-access li + li {
+  margin-top: 4px;
+}
+.mdv-page .mdv-access-ok {
+  border-color: #1a7f37;
+  background: color-mix(in srgb, #1a7f37 10%, var(--mdv-bg));
+}
+.mdv-page .mdv-access-missing {
+  border-color: #bf8700;
+  background: color-mix(in srgb, #bf8700 12%, var(--mdv-bg));
+}
+.mdv-options body {
+  margin: 0;
+  padding: 8px 4px;
+  font-size: 14px;
+}
+.mdv-options .mdv-access {
+  margin-top: 0;
+}
